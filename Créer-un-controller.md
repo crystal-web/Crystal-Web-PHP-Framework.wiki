@@ -42,8 +42,8 @@ Si rechargez la page, toujours avec "helloworld/Marcel", vous constaterez que ce
 Ajoutons une méthode, __Marcel()__ par exemple
 
     public function Marcel(){
-       echo "Bienvenue Marcel!";
+       echo "Bienvenue Marcel !";
     }
 
 Déjà, ici il y a un truc pas logique, le nom de votre méthode doit être en minuscule, mais passons ce détail pour le moment. 
-Si vous rechargez votre page "helloworld/Marcel" Bienvenue Marcel! apparaîtra, __Router__ a indiqué à __Dispatcher__ que l'adresse demandé est "helloworld/Marcel" et traduit en "controller/action", la méthode Marcel étant existante, elle est chargé. Si ça n'avait pas été le cas, la méthode __index__ aurait été chargé à la place.
+Si vous rechargez votre page "helloworld/Marcel" "Bienvenue Marcel !" apparaîtra, __Router__ a indiqué à __Dispatcher__ que l'adresse demandé est "helloworld/Marcel" et traduit en "controller/action", la méthode __Marcel__ étant existante, elle est chargé. Si ça n'avait pas été le cas, la méthode __index__ aurait été chargé à la place.
