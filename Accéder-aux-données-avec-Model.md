@@ -29,7 +29,7 @@ Alors la, vous avez un panel de possibilité, ceci afin de permettre de réalis�
 ### Méthode Fluent ou Factory
 #### Le chaînage de requête
 Pour utiliser cette méthode, il faut créer un Model qui étant SQLFluent et non Model.
-Bien que votre Model n'étant pas Model directement, vous pouvez utiliser les méthodes de Model.
+Bien que votre Model n’étend pas Model directement, vous pouvez utiliser les méthodes de Model. Oui, SQLFluent étend Model ;-) 
 
 #### Fonctions
 * select($where_fields) Permet de définir les champs/colonnes désirer. ndlr: Si défini, optimise la requête.
@@ -40,3 +40,50 @@ Bien que votre Model n'étant pas Model directement, vous pouvez utiliser les m�
 * join($table, $conditions) Permet de faire une jointure.
 * execute($getAll=true) Exécute la requête préparé.
 
+### Comment écrire une requête ?
+#### Exemple simple
+On recherche l'id 18 dans la table 'mon' 
+Si il y a une réponse, la méthode renvois un tableau qui contient un objet de type stdClass, sinon false
+<?php
+$monModel = new monModel();
+$maReponse = $monModel->find(array(
+   'fields' => 'username, last_activity',
+   'conditions' => array('id' => 18)
+));
+?>
+Ici, inutile d'aller chercher une liste de réponse, a moins que vous aillez plusieurs id = 18, se qui serai embêtant ^^
+En remplaçant $monModel->find par $monModel->findFirst le retour sera un objet ou false
+
+Cette méthode peut aussi s'écrire:
+<?php
+$monModel = new monModel();
+$maReponse = $monModel->select('username, last_activity')->where(array('id' => 18));
+?>
+ndlr: il faut pour cela que monModel étend SQLFluent
+
+#### Et les jointures ?
+Ici, rien de compliqué, enfin, ça le deviendra si vous avez beaucoup de jointure et je n'y peut rien ^^ 
+<?php
+$monModel = new monModel();
+$maReponse = $monModel->find(array(
+   'fields' => 'username, last_activity',
+   'conditions' => array('id' => 18),
+   'join' => array(
+      __SQL . '_maJointure AS mj' => 'mj.jid = mon.id',
+      __SQL . '_maSecondeJointure AS mj2' => 'mj2.jid = mj.relation',
+   )
+));
+?>
+
+ou 
+
+<?php
+$monModel = new monModel();
+$maReponse = $monModel
+   ->select('username, last_activity')
+   ->where(array('id' => 18))
+   ->join(array(
+      __SQL . '_maJointure AS mj' => 'mj.jid = mon.id',
+      __SQL . '_maSecondeJointure AS mj2' => 'mj2.jid = mj.relation'
+   ));
+?>
