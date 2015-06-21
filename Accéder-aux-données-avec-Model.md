@@ -44,6 +44,7 @@ Bien que votre Model n’étend pas Model directement, vous pouvez utiliser les 
 #### Exemple simple
 On recherche l'id 18 dans la table 'mon' 
 Si il y a une réponse, la méthode renvois un tableau qui contient un objet de type stdClass, sinon false
+```php
 <?php
 $monModel = new monModel();
 $maReponse = $monModel->find(array(
@@ -51,18 +52,22 @@ $maReponse = $monModel->find(array(
    'conditions' => array('id' => 18)
 ));
 ?>
+```
 Ici, inutile d'aller chercher une liste de réponse, a moins que vous aillez plusieurs id = 18, se qui serai embêtant ^^
 En remplaçant $monModel->find par $monModel->findFirst le retour sera un objet ou false
 
 Cette méthode peut aussi s'écrire:
+```php
 <?php
 $monModel = new monModel();
 $maReponse = $monModel->select('username, last_activity')->where(array('id' => 18));
 ?>
+```
 ndlr: il faut pour cela que monModel étend SQLFluent
 
 #### Et les jointures ?
 Ici, rien de compliqué, enfin, ça le deviendra si vous avez beaucoup de jointure et je n'y peut rien ^^ 
+```php
 <?php
 $monModel = new monModel();
 $maReponse = $monModel->find(array(
@@ -74,9 +79,10 @@ $maReponse = $monModel->find(array(
    )
 ));
 ?>
-
+```
 ou 
 
+```php
 <?php
 $monModel = new monModel();
 $maReponse = $monModel
@@ -87,3 +93,6 @@ $maReponse = $monModel
       __SQL . '_maSecondeJointure AS mj2' => 'mj2.jid = mj.relation'
    ));
 ?>
+```
+
+
