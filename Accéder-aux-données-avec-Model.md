@@ -73,7 +73,9 @@ $monModel = new monModel();
 $maReponse = $monModel->select('username, last_activity')->where(array('id' => 18));
 ?>
 ```
-ndlr: il faut pour cela que monModel étend SQLFluent
+ndlr: il faut pour cela que monModel étend SQLFluent.
+
+Vous pouvez optimiser votre requête en ajoutant un nombre maximum de ligne à retourner avec SQLFluent->limit('0, 30') ou ajouter au tableau de find limit => '0, 30'
 
 #### Et les jointures ?
 Ici, rien de compliqué, enfin, ça le deviendra si vous avez beaucoup de jointure et je n'y peut rien ^^ 
